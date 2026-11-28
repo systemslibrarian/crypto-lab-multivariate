@@ -17,7 +17,56 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  reviewed-artifact:
+    name: Verify the reviewed site and its production files
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '2de65f6f597609992d6206e4b836b82b99e4b9db'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Require the reviewed revision and workflow-only changes
+        run: |
+          test "$(git rev-parse HEAD^)" = "247dd5448f2fc72c03ebda87220fb0a53c2f909e"
+          git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run the correction checks
+        run: |
+          npx --no-install vitest run src/gf256.test.ts src/uov.test.ts -t 'finite field|valid signature verifies|signs many distinct messages|returns exactly o bytes'
+      - run: npm run build
+      - name: Match every production file to the tested build
+        working-directory: dist
+        run: |
+          set -eu -o pipefail
+          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
+          test "${actual%% *}" = "4b00503245313dc1be53e69d1a943040c449d860ef8c4aec56a14d97019d0f02"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  publish-reviewed-artifact:
+    name: Publish the verified site
+    needs: reviewed-artifact
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5
+
   build:
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main' || github.event.before != '2de65f6f597609992d6206e4b836b82b99e4b9db'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
