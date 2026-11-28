@@ -65,7 +65,7 @@ test('the Kipnis–Shamir exhibit breaks balanced parameters and fails on unbala
 	await page.goto('.');
 
 	// The scale is stated on the page, not just in the source.
-	await expect(page.locator('#forge-scale')).toContainText('(v, o) = (68, 44)');
+	await expect(page.locator('#forge-scale')).toContainText('(v, o) = (74, 45)');
 
 	await page.locator('#forge-btn').click();
 	const cards = page.locator('.forge-card');

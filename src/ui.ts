@@ -1223,12 +1223,12 @@ function renderForgeAttack(): HTMLElement {
       </div>
     </div>
     <p class="panel-copy">${dual(
-			`Everything above is the signer's view. This runs the attacker's: a fresh keypair is generated, the attack is handed <strong>only the public key</strong>, and it tries to recover the hidden oil subspace and forge a signature. The same code then runs against unbalanced parameters with the same oil count, so you can watch the defence work.`,
-			`So far you have been the signer. Now be the attacker: this makes a fresh key, gives the attack only the <strong>public</strong> half, and sees whether it can fake a signature. Then it tries the same thing on the safer settings.`,
+			`Everything above is the signer's view. This runs the attacker's: a fresh keypair is generated, the attack is handed <strong>only the public key</strong>, and it tries to recover the hidden oil subspace and forge a signature. The same code then runs against unbalanced parameters with the same oil count, so you can compare the outcome of this basic common-eigenspace method on two toy instances.`,
+			`So far you have been the signer. Now be the attacker: this makes a fresh key, gives the attack only the <strong>public</strong> half, and sees whether it can fake a signature. Then it tries the same method on a second toy instance with more vinegar variables.`,
 		)}</p>
     <div class="warning-banner" role="note">
       <span class="warning-banner__icon" aria-hidden="true">⚠️</span>
-      <span id="forge-scale">Toy scale, stated plainly: this runs over GF(256) at <strong>v = o = 3 or 4</strong>, i.e. 6 or 8 variables total. A deployed UOV parameter set is <strong>(v, o) = (68, 44)</strong> — 112 variables. Nothing here scales to that. The point being demonstrated is that the <em>structure</em> leaks, not that these numbers are large.</span>
+      <span id="forge-scale">Toy scale, stated plainly: this runs over GF(256) at <strong>v = o = 3 or 4</strong>, i.e. 6 or 8 variables total. The Round-3 UOV candidate uov-Ip uses <strong>(v, o) = (74, 45)</strong>, or 119 variables. The toy comparison measures only this implementation on the two displayed parameter sets.</span>
     </div>
     <div class="param-row" role="group" aria-label="Attack parameters">
       <label for="forge-m">
@@ -2566,7 +2566,7 @@ function openResultCard(data: ResultCardData): void {
 				<button type="button" class="ghost-button ghost-button--small" data-action="copy-text"><span aria-hidden="true">📋</span> Copy summary</button>
 				<button type="button" class="ghost-button ghost-button--small" data-action="copy-link"><span aria-hidden="true">🔗</span> Copy permalink</button>
 			</div>
-			<p class="result-modal__note">Educational only — these are toy parameters. Real UOV, at the uov-Ip parameter set of the Round-3 specification (version 3.0, 30 August 2026) in NIST&rsquo;s additional-signatures on-ramp, uses 135-byte signatures and a 321,300-byte (≈314 KB) expanded public key. Round 2 (version 2.0, February 2025) had (112, 44): 128-byte signatures, a 278,432-byte expanded public key.</p>
+			<p class="result-modal__note">Educational only — these are toy parameters. Real UOV, at the uov-Ip parameter set of the Round-3 specification (version 3.0, 30 August 2026) in NIST&rsquo;s additional-signatures on-ramp, encodes each signature as 119 field-element bytes plus a 16-byte salt, for 135 bytes overall. The toy signer shows the unsalted algebraic solution. The candidate’s expanded public key is 321,300 bytes. Round 2 (version 2.0, February 2025) had (112, 44): 128-byte signatures, a 278,432-byte expanded public key.</p>
 		</div>
 	`;
 	document.body.appendChild(modal);

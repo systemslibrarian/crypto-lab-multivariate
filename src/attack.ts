@@ -9,7 +9,7 @@
 // TOY SCALE. Kipnis–Shamir (Crypto '98) broke Patarin's original BALANCED
 // Oil-and-Vinegar, where v = o. It is the reason the "unbalanced" v > o variant
 // exists. This implementation runs it over GF(256) at v = o = 2..4, i.e. 4 to 8
-// variables. A deployed UOV parameter set is (v, o) = (68, 44) over GF(256).
+// variables. The Round-3 candidate uov-Ip uses (v, o) = (74, 45) over GF(256).
 // Nothing here scales to that: the point is that the *structure* leaks, not
 // that the numbers are large.
 //
