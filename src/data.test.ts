@@ -100,12 +100,23 @@ describe('parameter-set figures name their round', () => {
 	});
 
 	it('the receipt card states the round beside the uov-Ip numbers', () => {
-		const note = uiSource.split('\n').find((line: string) => line.includes('321,300-byte'));
+		// Found by the modal-note class, not by one hyphenated figure: 247dd54
+		// rewrote this sentence to separate the toy signer from the candidate
+		// parameters, and "321,300-byte" became "321,300 bytes", which left the
+		// old line-finder matching nothing and the three assertions below
+		// vacuous rather than failing.
+		const note = uiSource
+			.split('\n')
+			.find((line: string) => line.includes('result-modal__note') && line.includes('321,300'));
 		expect(note, 'the receipt-card note still quotes the uov-Ip public key').toBeDefined();
 		expect(note).toMatch(/Round-3 specification \(version 3\.0, 30 August 2026\)/);
-		expect(note).toContain('135-byte signatures');
+		// The signature size is stated as its parts and its total, which is what
+		// makes 135 checkable rather than quoted.
+		expect(note).toContain('119 field-element bytes plus a 16-byte salt, for 135 bytes overall');
+		expect(note).toContain('expanded public key is 321,300 bytes');
 		// Round 2 stays named in the same sentence, for the same reason as above.
 		expect(note).toContain('278,432-byte');
+		expect(note).toContain('128-byte signatures');
 	});
 });
 
