@@ -124,3 +124,14 @@ The attack paper is H. Louiso, H. Guo, P. Li, P. Pébereau, S. Tao and J. Ding, 
 ## Research review extension 31 October 2026
 
 R20261031-12: The UOV extension computes offline, online and total costs from the paper's category-V AVX2 example and models one-use secret-state inventory. It does not accelerate the live fresh-vinegar signing path, generate precomputed UOV matrices or recommend historical Rainbow/UOV parameters.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **UOV construction.** Aviad Kipnis, Jacques Patarin, Louis Goubin. Unbalanced Oil and Vinegar Signature Schemes. EUROCRYPT 1999, pp. 206–222, 1999. [doi:10.1007/3-540-48910-X_15](https://doi.org/10.1007/3-540-48910-X_15). The 1999 construction paper for Unbalanced Oil and Vinegar signatures.
+- **SHA-2 component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining SHA-256 and SHA-512 function specification for the hash component.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

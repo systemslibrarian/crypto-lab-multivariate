@@ -1,0 +1,45 @@
+{
+  "checkedUtc": "2026-12-21T14:59:37.124602+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1007/3-540-48910-X_15",
+      "crossrefDoi": "10.1007/3-540-48910-x_15",
+      "title": "Unbalanced Oil and Vinegar Signature Schemes",
+      "crossrefTitle": [
+        "Unbalanced Oil and Vinegar Signature Schemes"
+      ],
+      "authors": [
+        "Aviad Kipnis",
+        "Jacques Patarin",
+        "Louis Goubin"
+      ],
+      "editors": [],
+      "year": 1999,
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "EUROCRYPT 1999, pp. 206–222",
+      "crossrefPages": "206-222",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-48910-X_15",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-48910-X_15",
+      "catalogId": "CL15268",
+      "catalogRowAtCheck": 39670,
+      "citation": "Aviad Kipnis, Jacques Patarin, Louis Goubin. Unbalanced Oil and Vinegar Signature Schemes. EUROCRYPT 1999, pp. 206–222, 1999."
+    },
+    {
+      "catalogId": "CL18621",
+      "catalogRowAtCheck": 43654,
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "crossrefDoi": "10.6028/nist.fips.180-4",
+      "title": "Secure hash standard",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2015",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+      "note": null
+    }
+  ]
+}

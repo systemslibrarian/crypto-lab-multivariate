@@ -1,0 +1,18 @@
+[
+  {
+    "doi": "10.1007/3-540-48910-X_15",
+    "citation": "Aviad Kipnis, Jacques Patarin, Louis Goubin. Unbalanced Oil and Vinegar Signature Schemes. EUROCRYPT 1999, pp. 206–222, 1999.",
+    "catalogId": "CL15268",
+    "checkedUtc": "2026-12-21",
+    "label": "UOV construction",
+    "note": "The 1999 construction paper for Unbalanced Oil and Vinegar signatures."
+  },
+  {
+    "label": "SHA-2 component",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-21",
+    "note": "The defining SHA-256 and SHA-512 function specification for the hash component."
+  }
+]
