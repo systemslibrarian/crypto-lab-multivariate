@@ -1,0 +1,178 @@
+{
+  "recordedAt": "2026-12-22T13:29:58.430Z",
+  "testFile": "src/challenge/uov-forgery.test.ts",
+  "sourceSha256": "d8a911bc08eaad71162a09ba7ef8e84afc4b251778d191815c063d527de4b75c",
+  "baselineArtifactSha256": "886d784b0ed94992522ce7c6f0bc58de39714540198e4a320acd3d6789aa6790",
+  "restoredArtifactSha256": "886d784b0ed94992522ce7c6f0bc58de39714540198e4a320acd3d6789aa6790",
+  "mutations": [
+    {
+      "name": "three of four equations are enough",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "add83cab5b8b95a61d39a984eab56d192184d7f689303c7ea00a2ed2501e666a",
+      "failedTest": "needs every public equation, this game's message and this game's key, each on its own"
+    },
+    {
+      "name": "the verifier checks a fixed message instead of this game’s message",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "033d16695f42a8fe1c0491803dd17794e589fc67ffcc3fe688d301e894edb549",
+      "failedTest": "needs every public equation, this game's message and this game's key, each on its own"
+    },
+    {
+      "name": "equations are counted the wrong way round",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "cfb654a430a5360ad832265322754726a6c5c1b73d99aecb97445d05c93cae4d",
+      "failedTest": "names what happened in plain words"
+    },
+    {
+      "name": "the verdict is not reported",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "172bb0146e87a82e092e455b67568965a1b4b7a423e27b81a2c69d4f82def01b",
+      "failedTest": "records the verdict with the result"
+    },
+    {
+      "name": "the balanced key is back at four oil variables, where a general solver also signs",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "df76ea8520180f6bd762229baff19aac182ec0024347f52e98cb97e8e5458125",
+      "failedTest": "pins the key shapes, the free info calls and what info() discloses"
+    },
+    {
+      "name": "the fixed version is balanced too",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "bc05c2a631060137b8f13faa5123c80b1e29aebf9407208dd758ce08b947dc5d",
+      "failedTest": "is won by the lab's Kipnis-Shamir attack on balanced keys and never on unbalanced ones"
+    },
+    {
+      "name": "the fixed version issues balanced keys",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "de9c9e450db3e71cb8b31d893ad2e56523ad0f8f39ccd25497ede03b8584abfc",
+      "failedTest": "is won by the lab's Kipnis-Shamir attack on balanced keys and never on unbalanced ones"
+    },
+    {
+      "name": "the fixed version has one more oil variable instead of two more vinegar",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "9c55542d527e0def87feb8f8f5b4af45190708aa189d9b277f30f60a47c28195",
+      "failedTest": "pins the key shapes, the free info calls and what info() discloses"
+    },
+    {
+      "name": "every game signs the same message",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "25153c6f86401701dd99d7bff088f292c7b85ccd05c98a42480425369a9a8e8d",
+      "failedTest": "makes a new key and a new message for every game"
+    },
+    {
+      "name": "every game reuses one key",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "4e341e91dc32db9fe9e15d27a0bc00f45c7ae36db8eef0961042692aec2b6e24",
+      "failedTest": "makes a new key and a new message for every game"
+    },
+    {
+      "name": "the message loses its prefix",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "cc9447baecb0acc9070ea601ad73dd7608e07bc60198430cec3232b6bace1d4b",
+      "failedTest": "pins the key shapes, the free info calls and what info() discloses"
+    },
+    {
+      "name": "info() hands out the central map instead of the public map",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "e034a559abbaaf873fc04729abd25b99376a3ee408902d0f7efa3f74af374f27",
+      "failedTest": "pins the key shapes, the free info calls and what info() discloses"
+    },
+    {
+      "name": "info() hands out the secret map too",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "69357773c995c8ba2b6f5ae1a3b4515a04494715daa4b598921e3442fc75d4f5",
+      "failedTest": "pins the key shapes, the free info calls and what info() discloses"
+    },
+    {
+      "name": "info() reports the vinegar count as the number of variables",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "cdfeacba673e3f68bcd28dc0b56cc06c8176387355f03c3687cde692fc7dab29",
+      "failedTest": "pins the key shapes, the free info calls and what info() discloses"
+    },
+    {
+      "name": "info() swaps the vinegar and oil counts",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "d4445fdc5124ef07a9cf3eb845b40c843ea0468915ac5a60618bc5f0054777eb",
+      "failedTest": "pins the key shapes, the free info calls and what info() discloses"
+    },
+    {
+      "name": "info() shows a message that is not the one judged",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "55cde40133bf114bd5c19acdf852344599b028d3613a060a7b650d6099c6d73f",
+      "failedTest": "pins the key shapes, the free info calls and what info() discloses"
+    },
+    {
+      "name": "info() gives a target of zeros",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "4c9028250dd79c5907371457e3d4e362b31807201780794bf93b2561795623b2",
+      "failedTest": "pins the key shapes, the free info calls and what info() discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "1bd9b6939ef478a7851f141a931b3b7574fe59deb41cf0c31ad6dccc7a9df957",
+      "failedTest": "pins the key shapes, the free info calls and what info() discloses"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "6b045a833979639cac845ae7bd208ad3ff2135a5775ca941585e45dcc2e1e6a7",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "0c2afbd4c01bdfaf357b61cd049d4702c4f0d8ed21097fc073e60108269f737b",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "info(None) is refused, although the kit accepts it",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "5201f95603ab67d6ff55f3718135e01fcbfd8b3468b60f083345424cfd910b6b",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "a list of numbers is accepted",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "874281e4e537da7980fa79bc134bd27943dc6f98e730e1ed1d5e97f66a0a6e30",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "every game expects twelve bytes",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "7783f66227fa742864461ab99d849f03867cac534f1a7497d01a0eacb2009bb8",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "a longer signature is accepted",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "8f0a2088a6d2004f550394406e2ee475ce634451b9dd11884d16e6c95362a1f7",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "the win names the wrong key shape",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "f797a51b4b025d613cd732663703188062c20d9089cede58587e7a5be913c514",
+      "failedTest": "names what happened in plain words"
+    },
+    {
+      "name": "the win has another title",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "7030a7150eecb033804de2e4e56d773d81dd8c8e6b577b674762b731c88bed50",
+      "failedTest": "names what happened in plain words"
+    },
+    {
+      "name": "the loss hides the target",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "1d20ae71a26187690a1ec9dd7318c37b55cae64c0a1372cafb7e81b035c5789f",
+      "failedTest": "names what happened in plain words"
+    },
+    {
+      "name": "the verifier evaluates a different map",
+      "file": "src/challenge/uov-forgery.ts",
+      "artifactSha256": "3ca84b3e9c7568a78c9f5041387828aa45c85e4ada6d63fbe3dad632e95b019c",
+      "failedTest": "reproduces the independent fixture with the lab's own functions"
+    }
+  ],
+  "allKilled": true
+}

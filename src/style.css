@@ -1183,3 +1183,78 @@ a:focus-visible,
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--ink); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+.cl-hero + .challenge-callout {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklab, var(--accent) 10%, var(--panel));
+}
+.challenge-callout a {
+  color: var(--ink-strong);
+  font-weight: 700;
+  text-underline-offset: 0.15em;
+}
+.challenge-callout a:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: var(--accent-fg);
+  --student-bg: var(--input-bg);
+  --student-bg-raised: var(--panel-strong);
+  --student-surface: var(--panel);
+  --student-surface-2: var(--panel-strong);
+  --student-surface-3: var(--panel-strong);
+  --student-border: var(--line-strong);
+  --student-border-strong: var(--control-border);
+  --student-text: var(--ink);
+  --student-text-dim: var(--ink-soft);
+  --student-text-muted: var(--ink-soft);
+  --student-neutral: var(--ink-soft);
+  --student-neutral-bg: var(--panel-strong);
+  --student-ok: var(--accent-4);
+  --student-ok-bg: color-mix(in srgb, var(--accent-4) 12%, var(--mono-block-bg));
+  --student-ok-ink: var(--ink-strong);
+  --student-warning: var(--accent-3);
+  --student-warning-bg: color-mix(in srgb, var(--accent-3) 12%, var(--mono-block-bg));
+  --student-alarm: var(--accent-2);
+  --student-alarm-bg: color-mix(in srgb, var(--accent-2) 12%, var(--mono-block-bg));
+  --student-alarm-ink: var(--ink-strong);
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+  box-sizing: border-box;
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto clamp(20px, 3vw, 28px);
+  padding: clamp(22px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  /* The page keeps 96px of scroll padding for its sticky bar; this is the gap the exhibits use. */
+  scroll-margin-top: 16px;
+}
+/* The page draws a box around inline code. A program needs none. */
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+/* Many code fonts draw "->", "<=" and "==" as one sign that a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+/* The footer now follows the reading list outside <main>; it keeps the width of the page. */
+#further-reading + .site-footer {
+  box-sizing: border-box;
+  width: min(1180px, calc(100% - 32px));
+  margin: clamp(20px, 3vw, 28px) auto clamp(48px, 6vw, 80px);
+}
+@media (max-width: 760px) {
+  #challenge,
+  #further-reading + .site-footer {
+    width: min(1180px, calc(100% - 20px));
+  }
+  #challenge {
+    padding: clamp(18px, 5vw, 22px);
+    border-radius: 22px;
+  }
+}

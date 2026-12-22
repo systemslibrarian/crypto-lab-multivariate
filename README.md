@@ -4,6 +4,8 @@
 
 A hands-on demonstration of multivariate cryptography, the post-quantum family whose security rests on the hardness of solving systems of multivariate quadratic equations (the MQ problem) over a finite field. The lab runs a real, working Unbalanced Oil-and-Vinegar (UOV) signature scheme over GF(256) entirely in the browser: it generates a keypair, signs a message by inverting a trapdoored central map, and verifies the result. The trapdoor is made visible — fixing the "vinegar" variables turns a hard nonlinear system into an easy linear one, which is exactly how the signer cheats. The demo then walks through how Rainbow, the layered version of this scheme and a NIST Round 3 finalist, was broken on a laptop in 2022, illustrating why NIST ultimately chose less-structured lattice assumptions for its primary standards.
 
+In the **Challenge** at the end of the page, students write the Kipnis–Shamir attack themselves in Python: from the public key alone, their program forges a signature on a balanced toy key, and the same program then fails on an unbalanced key. The page measures how often each works.
+
 ## When to Use It
 
 - **Teaching the MQ trapdoor** — show concretely how Oil-and-Vinegar separates a public hard problem from a private easy one.
@@ -23,6 +25,48 @@ Pick the number of vinegar and oil variables, generate a keypair, and sign a mes
 **A layered map with the hiding maps left out** needs no recovery at all. It generates one layered ("Rainbow-type") central map over GF(256) and publishes it twice: once wrapped in secret input and output maps, and once with only a coordinate reordering whose seed is in the public key. One forger, a function whose only input is a public key, is run on both. On the first it finds nothing the verifier accepts. On the second it undoes the public reordering, reads the layers off the key, solves them in order with the routine the signer uses, and the lab's verifier accepts the result. The exhibit is a labelled **model** of the forgery on Origami, a first-round NGCC signature candidate whose specification omits those maps; see [Hiding-maps exhibit: sources, versions and scope](#hiding-maps-exhibit-sources-versions-and-scope).
 
 Below the playground, a five-step walkthrough explains the Beullens attacks on Rainbow — the intersection and rectangular MinRank attacks of Eurocrypt 2021, then the simple attack of Crypto 2022 that finished it — a lineage of Oil-and-Vinegar schemes, and a table comparing signature sizes across the lattice, hash, and multivariate families.
+
+## Challenge: Forge a Signature From the Public Key
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-multivariate/#challenge) lets
+students write and run Python in the page. It is an advanced exercise in two parts. Both use
+`def forge(oracle) -> bytes:`.
+
+| Exercise | The key | What the program receives | What it must return |
+| --- | --- | --- | --- |
+| Balanced | v = o = 6, n = 12 over GF(256) | the public map P, a message and its target (the message hash) | 12 bytes s with P(s) = target |
+| Unbalanced (the fixed version) | v = 8, o = 6, n = 14 | the same | 14 bytes s with P(s) = target |
+
+Every game makes a new key with the lab's own `keygen()` and a new message, `forge me` and eight
+random hex digits. The program may call `oracle.info()` up to 8 times; there is no signing
+oracle. A game is won when the lab's own `verify()` accepts the signature on that game's message
+with that game's public key. The page counts wins over 10 to 20 fresh games and shows the success
+rate with a 95% interval. An exception, a wrong return type or length, or a timeout stops the run
+as an error and is never counted as a win.
+
+The starters carry helpers for GF(256) and for matrices (products, inverses, kernels, ranks and
+eigenvalues) and return zero bytes, which the verifier rejects, so they win no game. The worked
+program builds M = A⁻¹·C from two random mixes of the polar forms, takes one oil vector from an
+eigenspace of M (the line where every public polynomial is 0), turns it into six with the maps M,
+and then signs with one 6 × 6 linear system. Predicted and measured: it wins every balanced game,
+and it wins no unbalanced game, because there M no longer keeps the oil space. The same program
+with M taken from one polar form instead of A⁻¹·C (the control) finds no oil vector and wins no
+game. A program that guesses wins a game with probability 2⁻⁴⁸. The result is about these toy keys,
+not about real UOV parameters.
+
+The keys have six oil variables, more than the three or four of the "Break it yourself" exhibit.
+With only four public equations, a general solver that never looks for the oil space also signs:
+fix all but four variables, try all 2¹⁶ values of two of them, and remove the three quadratic
+terms of the last two with one combination of the four equations. Tried in this page at o = 4,
+such a program won 7 of 10 balanced and 8 of 10 unbalanced games. With six equations the same
+search needs 2³² steps, far beyond the 4-second limit, so a win here comes from the oil space.
+
+The rules of the game are in `src/challenge/uov-forgery.ts`. Python runs in the browser with
+Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `multivariate-python-kit.zip`, which plays the same games on
+your own computer. It needs Python 3.10 or newer and nothing else. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -71,20 +115,44 @@ Vite + TypeScript, zero runtime dependencies. `src/gf256.ts` implements GF(2^8) 
 
 ```bash
 npm run build    # type-check + production build to dist/
-npm test         # crypto unit tests (vitest): GF(256) KATs, UOV round-trip / forgery-rejection, layered-map forgery
-npm run test:a11y  # axe-core WCAG A/AA gate (Playwright)
+npm test         # the Python kit tests, then the unit tests (vitest): GF(256) KATs, UOV round-trip / forgery-rejection, layered-map forgery, the Challenge
+npm run test:a11y  # every Playwright spec: the axe-core WCAG A/AA gate, the claims and the Challenge
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
 ```
 
 ## Tests
 
-`npm test` runs the vitest suite (Playwright e2e specs are excluded):
+`npm test` runs the Python kit tests and then the vitest suite (Playwright e2e specs are excluded):
 
 - **`src/gf256.test.ts`** — GF(2^8) known-answer tests against FIPS-197 reference products (`{57}·{83} = {c1}`, etc.), plus field axioms: commutativity, associativity, distributivity, `a·inv(a) = 1` for every nonzero element.
 - **`src/uov.test.ts`** — verifies the trapdoor structure (zero oil×oil block), that `S·Sinv = I`, that the public map really is `F∘S`, sign/verify round-trips across parameter sets, and that verification **rejects** a flipped signature byte, an edited message, an all-zero forgery, and a signature from a different key.
 
 - **`src/layered.test.ts`** — the layered-map toy, checked in both directions: every forgery tried from an exposed public key is accepted by the verifier (60 keys across two shapes) while a changed byte and a different message are rejected; the identical forger gets nothing accepted on 60 keys published with hiding maps, where the honest signer still signs; one central map published both ways gives the two outcomes side by side; the map read off an exposed key equals the secret central map coefficient for coefficient; a singular layer restarts from the first layer. The forger is handed a JSON copy of the public key, so it cannot reach the secret half.
 - **`e2e/hiding-maps.spec.ts`** (Playwright) — the same two outcomes on the page at both layer shapes, the model label, the dated status line, each quoted real-case figure, and in-copy link ink under a light system preference.
+- **`src/challenge/uov-forgery.test.ts`** — the Challenge: a fixture computed by a separate Python script (with two FIPS 197 products and three FNV-1a values from the FNV draft) reproduced by the lab's own functions; the lab's Kipnis–Shamir attack wins fresh balanced games and loses unbalanced ones; every key and message is new; each part of the rule (all equations, this message, this key) on its own; the words a student reads; wrong types, lengths and call limits.
+- **`e2e/challenge.spec.ts`** (Playwright) — the Challenge panel in the page with real Python: the worked attack wins every balanced game, the starter and the control win none, the same attack wins no unbalanced game, misuse is an error, and the finished panel passes axe at three widths.
 - **`e2e/system-preference.spec.ts`** (Playwright) — the page is dark-only, so the visitor's system preference must change nothing: every visible link computes to the same colour under a light system as under a dark one, the root's used colour scheme is `dark`, and the gate's arithmetic contrast walk finds nothing under a light system. The WCAG gate itself emulates a dark system only.
+
+## Build & Verify
+
+```bash
+npm test                          # the Python kit tests, then the unit tests
+npm run build                     # type check and production build
+npm run test:a11y                 # browser and accessibility tests on that build
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
+```
+
+- **84 unit tests**, 8 of them for the Challenge.
+- **10 tests for the Python kit**, which has its own separate Python version of the key
+  generator, the message hash and the verifier.
+- **30 browser tests**, 14 of them for the Challenge. They run real Python in the page, and the
+  accessibility gate scans the panel after a finished run and after an error.
+- **28 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one
+  changes the production build and makes a named test fail. The measured hashes are in
+  `mutation-evidence-challenge.json`.
+
+`python/fixtures/multivariate-forgery.json` holds the key, signatures and targets that the page and
+the kit must both judge in the same way. A separate Python script computed them, not this lab's code.
 
 ## Hiding-Maps Exhibit: Sources, Versions and Scope
 

@@ -243,6 +243,8 @@ function readUrlState(): Partial<DemoState> {
 }
 function writeUrlState(state: DemoState): void {
 	try {
+		// A link to the Challenge below the exhibits keeps its address: the panel reads it.
+		if (location.hash === '#challenge' || location.hash.startsWith('#share=')) return;
 		const params = new URLSearchParams();
 		params.set('v', String(state.v));
 		params.set('o', String(state.o));
@@ -329,6 +331,7 @@ function renderHero(): HTMLElement {
 					)}</p>
         </aside>
       </header>
+      <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
       <div class="hero-actions">
         <button id="tour-start" class="action-button action-button--small" type="button" aria-keyshortcuts="d">
           <span aria-hidden="true">✨</span> Run ${Math.round(TOUR_STEPS.reduce((sum, step) => sum + step.duration, 0) / 1000)}-sec demo
@@ -383,6 +386,7 @@ function renderSectionNav(): HTMLElement {
 			<a href="#hiding-heading" data-section="hiding-maps"><span aria-hidden="true">◇</span> Hiding maps</a>
 			<a href="#schemes-heading" data-section="schemes"><span aria-hidden="true">▤</span> Lineage</a>
 			<a href="#compare-heading" data-section="compare"><span aria-hidden="true">▥</span> Compare</a>
+			<a href="#challenge" data-section="challenge"><span aria-hidden="true">🎯</span> Challenge</a>
 		</div>
 	`;
 	return nav;
@@ -2689,7 +2693,9 @@ export function mountApp(root: HTMLDivElement): void {
 	wireCopyButtons(main);
 	wireShortcutsPanel(main);
 	wireShareButton();
-	wireSectionNavObserver(nav, [playground, attack, forge, hiding, schemes, compare]);
+	// The Challenge stands below <main>, in index.html.
+	const challenge = document.getElementById('challenge');
+	wireSectionNavObserver(nav, [playground, attack, forge, hiding, schemes, compare, ...(challenge ? [challenge] : [])]);
 	wireScrollReveal(main);
 	wireBackToTop(backToTop);
 	wireTextModeToggle();

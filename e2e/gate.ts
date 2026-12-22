@@ -313,6 +313,9 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript((t) => {
+    // The page only: this script also starts in the sandboxed frame that runs the Challenge's
+    // Python, and that frame has no storage.
+    if (window.top !== window) return;
     localStorage.setItem('theme', t);
     localStorage.setItem('mv-text-mode-v1', 'technical');
     localStorage.setItem('mv-audience-mode-v1', 'off');
@@ -1029,7 +1032,8 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.evaluate(() => window.scrollTo(0, 1200));
   await expect(page.locator('.back-to-top')).toBeVisible();
   await scanAt('scrolled deep, with the back-to-top button revealed');
-  // Reached by REAL tabbing, from the last control inside `#app`. Two things
+  // Reached by REAL tabbing, from the last control of the page: the footer's last
+  // link (the footer follows the Challenge and the reading list, below `#app`). Two things
   // rule out the simpler routes: `.back-to-top` only exists while the page is
   // scrolled past 600px, so tabbing from a blurred document would land on the
   // skip link, scroll to the top and un-render the button mid-drive; and a
@@ -1038,7 +1042,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   // takes Chromium out of keyboard modality. That is not a subtlety to route
   // around — it is the exact way a gate invents a phantom 2.4.7 defect for every
   // focusable region it probes.
-  await page.locator('#app a[href], #app button:not([disabled])').last().focus();
+  await page.locator('#app a[href], #app button:not([disabled]), footer a[href]').last().focus();
   for (let i = 0; i < 8 && !(await page.locator('.back-to-top').evaluate((el) => el === document.activeElement)); i++) {
     await page.keyboard.press('Tab');
   }
@@ -1054,4 +1058,18 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await scanAt('the back-to-top button focused from the keyboard');
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(page.locator('.back-to-top')).toBeHidden();
+
+  // ── The Challenge: every folded part open, a finished batch, then a stopped run ──
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-trials').fill('10');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('the Challenge after a finished batch of the worked attack');
+
+  await page.locator('#student-code').fill('def forge(oracle) -> bytes:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('the Challenge after a run that stopped on an error');
 }
