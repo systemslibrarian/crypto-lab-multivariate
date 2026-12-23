@@ -1169,8 +1169,7 @@ a:focus-visible,
 
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
+  width: min(1180px, calc(100% - 32px));
   margin: 1.5rem auto;
   padding: 1rem;
   border: 1px solid var(--line);
@@ -1183,6 +1182,13 @@ a:focus-visible,
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--ink); text-decoration: underline; text-underline-offset: 0.12em; }
+/* Related demos, generated after Further reading from src/related.json; same column as the section above. */
+.related-demos { box-sizing: border-box; width: min(1180px, calc(100% - 32px)); margin: 0 auto 1.5rem; color: var(--ink); }
+.related-demos h2 { margin: 0 0 0.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a { display: inline-block; padding: 0.4rem 0.75rem; border: 1px solid var(--control-border); border-radius: 999px; color: var(--accent); text-decoration: none; }
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
 
 /* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
 .cl-hero + .challenge-callout {
@@ -1242,15 +1248,17 @@ a:focus-visible,
 #challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
 /* Many code fonts draw "->", "<=" and "==" as one sign that a beginner cannot type. */
 #challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
-/* The footer now follows the reading list outside <main>; it keeps the width of the page. */
-#further-reading + .site-footer {
+/* The footer now follows the reading list and the related demos outside <main>; it keeps the width of the page. */
+.related-demos + .site-footer {
   box-sizing: border-box;
   width: min(1180px, calc(100% - 32px));
   margin: clamp(20px, 3vw, 28px) auto clamp(48px, 6vw, 80px);
 }
 @media (max-width: 760px) {
   #challenge,
-  #further-reading + .site-footer {
+  #further-reading,
+  .related-demos,
+  .related-demos + .site-footer {
     width: min(1180px, calc(100% - 20px));
   }
   #challenge {

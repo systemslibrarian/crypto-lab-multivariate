@@ -1,0 +1,8 @@
+[
+  { "id": "mayo-seal", "title": "MAYO Seal" },
+  { "id": "dilithium-seal", "title": "Dilithium Seal" },
+  { "id": "falcon-seal", "title": "Falcon Seal" },
+  { "id": "sphincs-ledger", "title": "SPHINCS+ Ledger" },
+  { "id": "mpcith-sign", "title": "MPCitH Sign" },
+  { "id": "hawk", "title": "HAWK" }
+]

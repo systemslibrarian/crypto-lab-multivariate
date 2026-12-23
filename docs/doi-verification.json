@@ -40,6 +40,100 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
       "note": null
+    },
+    {
+      "doi": "10.1007/BFb0055733",
+      "title": "Cryptanalysis of the oil and vinegar signature scheme",
+      "authors": [
+        "Aviad Kipnis",
+        "Adi Shamir"
+      ],
+      "year": 1998,
+      "publisher": "Springer Science+Business Media",
+      "venue": "CRYPTO 1998, pp. 257–266",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/BFb0055733",
+      "catalogId": "CL14750",
+      "citation": "Aviad Kipnis, Adi Shamir. Cryptanalysis of the Oil and Vinegar Signature Scheme. CRYPTO 1998, pp. 257–266, 1998.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/11496137_12",
+      "title": "Rainbow, a New Multivariable Polynomial Signature Scheme",
+      "authors": [
+        "Jintai Ding",
+        "Dieter Schmidt"
+      ],
+      "year": 2005,
+      "publisher": "Springer Science+Business Media",
+      "venue": "ACNS 2005, pp. 164–175",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11496137_12",
+      "catalogId": "CM877",
+      "citation": "Jintai Ding, Dieter Schmidt. Rainbow, a New Multivariable Polynomial Signature Scheme. Applied Cryptography and Network Security (ACNS 2005), pp. 164–175, 2005.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-030-77870-5_13",
+      "title": "Improved Cryptanalysis of UOV and Rainbow",
+      "authors": [
+        "Ward Beullens"
+      ],
+      "year": 2021,
+      "publisher": "Springer Science+Business Media",
+      "venue": "EUROCRYPT 2021, pp. 348–373",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-77870-5_13",
+      "catalogId": "EP2020-1343",
+      "citation": "Ward Beullens. Improved Cryptanalysis of UOV and Rainbow. EUROCRYPT 2021, pp. 348–373, 2021.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-031-15979-4_16",
+      "title": "Breaking Rainbow Takes a Weekend on a Laptop",
+      "authors": [
+        "Ward Beullens"
+      ],
+      "year": 2022,
+      "publisher": "Springer Science+Business Media",
+      "venue": "CRYPTO 2022, pp. 464–479",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-15979-4_16",
+      "catalogId": "EP2022-0214",
+      "citation": "Ward Beullens. Breaking Rainbow Takes a Weekend on a Laptop. CRYPTO 2022, pp. 464–479, 2022.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.46586/tches.v2023.i3.321-365",
+      "title": "Oil and Vinegar: Modern Parameters and Implementations",
+      "authors": [
+        "Ward Beullens",
+        "Ming-Shing Chen",
+        "Shih-Hao Hung",
+        "Matthias J. Kannwischer",
+        "Bo-Yuan Peng",
+        "Cheng-Jhih Shih",
+        "Bo-Yin Yang"
+      ],
+      "year": 2023,
+      "publisher": "International Association for Cryptologic Research",
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems 2023(3), pp. 321–365",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2023.i3.321-365",
+      "catalogId": "CL1155",
+      "citation": "Ward Beullens, Ming-Shing Chen, Shih-Hao Hung, Matthias J. Kannwischer, Bo-Yuan Peng, Cheng-Jhih Shih, Bo-Yin Yang. Oil and Vinegar: Modern Parameters and Implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems 2023(3), 2023, pp. 321–365.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.46586/tches.v2022.i1.245-269",
+      "title": "Efficient Implementations of Rainbow and UOV using AVX2",
+      "authors": [
+        "Kyung-Ah Shim",
+        "Sangyub Lee",
+        "Namhun Koo"
+      ],
+      "year": 2021,
+      "publisher": "International Association for Cryptologic Research",
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems 2022(1), pp. 245–269",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2022.i1.245-269",
+      "catalogId": "CL1257",
+      "citation": "Kyung-Ah Shim, Sangyub Lee, Namhun Koo. Efficient Implementations of Rainbow and UOV using AVX2. IACR Transactions on Cryptographic Hardware and Embedded Systems 2022(1), 2021, pp. 245–269.",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }

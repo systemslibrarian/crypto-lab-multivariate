@@ -77,9 +77,9 @@ test.describe('Python Challenge: this lab', () => {
     const menu = page.locator('nav.section-nav a');
     await expect(menu.last()).toHaveText('🎯 Challenge');
     await expect(menu.last()).toHaveAttribute('href', '#challenge');
-    // The footer moved out of <main> and now follows the reading list.
+    // The footer moved out of <main> and now follows the reading list and the related demos.
     await expect(page.locator('main footer')).toHaveCount(0);
-    await expect(page.locator(`${LAB.reading} + footer.site-footer`)).toHaveCount(1);
+    await expect(page.locator(`${LAB.reading} + nav.related-demos + footer.site-footer`)).toHaveCount(1);
     // The precomputation panel is still the last block of <main>, where it was inserted before the footer.
     await expect(page.locator('main#main-content > :last-child #precomputation-heading')).toHaveCount(1);
   });

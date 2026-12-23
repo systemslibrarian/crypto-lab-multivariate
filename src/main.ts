@@ -24,10 +24,10 @@ mountApp(document.querySelector<HTMLDivElement>('#app')!);
 document.querySelector('#main-content')!.insertBefore(buildPrecomputationPanel(), document.querySelector('#main-content > footer'));
 
 // The Challenge stands after every exhibit and outside <main>, so the footer moves out of <main>
-// too: it follows the reading list, as the page's last block.
-const reading = document.getElementById('further-reading');
+// too: it follows the reading list and the related demos, as the page's last block.
+const endOfPage = document.querySelector('.related-demos') ?? document.getElementById('further-reading');
 const footer = document.querySelector('#main-content > footer');
-if (reading && footer) reading.after(footer);
+if (endOfPage && footer) endOfPage.after(footer);
 
 const challenge = document.getElementById('challenge');
 if (challenge) {
