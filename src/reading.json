@@ -29,7 +29,7 @@
     "doi": "10.1007/978-3-030-77870-5_13",
     "catalogId": "EP2020-1343",
     "checkedUtc": "2026-12-23",
-    "note": "The 2021 attacks on UOV and Rainbow that open How Rainbow Fell, which the page summarises as the intersection attack and the rectangular MinRank attack."
+    "note": "The 2021 attacks on UOV and Rainbow behind step 3 of How Rainbow Fell, which the page names the intersection attack and the rectangular MinRank attack."
   },
   {
     "label": "Practical key recovery for Rainbow",
@@ -37,7 +37,7 @@
     "doi": "10.1007/978-3-031-15979-4_16",
     "catalogId": "EP2022-0214",
     "checkedUtc": "2026-12-23",
-    "note": "The 2022 key recovery that, as its title says, breaks Rainbow in a weekend on a laptop: the last step of How Rainbow Fell, and the reason Rainbow was not standardised."
+    "note": "The 2022 key recovery that, as its title says, breaks Rainbow in a weekend on a laptop: step 4 of How Rainbow Fell, and the reason Rainbow was not standardised."
   },
   {
     "label": "Modern Oil and Vinegar parameters",
@@ -45,7 +45,7 @@
     "doi": "10.46586/tches.v2023.i3.321-365",
     "catalogId": "CL1155",
     "checkedUtc": "2026-12-23",
-    "note": "After the Rainbow and GeMSS breaks, argues for returning to plain Oil and Vinegar rather than patching layered schemes, and gives modern parameters (at NIST level 1, 128-byte signatures with 44 kB public keys) and implementations: the background to the UOV row of Tiny Signatures, Huge Keys."
+    "note": "After the attacks that kept Rainbow and GeMSS from being standardised, argues for returning to classical Oil and Vinegar rather than adding countermeasures to Rainbow and HFEv-, and gives parameters and implementations that compete with the new NIST standards by most measures except key size (at NIST level 1, 128-byte signatures with 44 kB public keys): the trade-off Tiny Signatures, Huge Keys compares."
   },
   {
     "label": "Precomputed UOV signing and its reuse risk",
