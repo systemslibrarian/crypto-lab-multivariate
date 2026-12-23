@@ -1,7 +1,7 @@
 import './style.css';
 import './extra.css';
 import { keygen, sign, verify, hashMessage } from './uov.ts';
-import { mountApp } from './ui.ts';
+import { followExhibitStrip, mountApp, renderScopeNote } from './ui.ts';
 import { buildPrecomputationPanel } from './precomputation.ts';
 import { mountMultivariateChallenge } from './student-challenge.ts';
 
@@ -21,13 +21,12 @@ console.log('Verify tampered signature:', verify(keys, target, tampered));
 console.groupEnd();
 
 mountApp(document.querySelector<HTMLDivElement>('#app')!);
-document.querySelector('#main-content')!.insertBefore(buildPrecomputationPanel(), document.querySelector('#main-content > footer'));
-
-// The Challenge stands after every exhibit and outside <main>, so the footer moves out of <main>
-// too: it follows the reading list and the related demos, as the page's last block.
-const endOfPage = document.querySelector('.related-demos') ?? document.getElementById('further-reading');
-const footer = document.querySelector('#main-content > footer');
-if (endOfPage && footer) endOfPage.after(footer);
+// The last exhibit ends <main>, closed by the lab's scope note. The Challenge, Further reading,
+// Related demos and the footer with the verse follow <main> in index.html, in the same column.
+const precomputation = buildPrecomputationPanel();
+precomputation.append(renderScopeNote());
+document.querySelector('#main-content')!.append(precomputation);
+followExhibitStrip();
 
 const challenge = document.getElementById('challenge');
 if (challenge) {

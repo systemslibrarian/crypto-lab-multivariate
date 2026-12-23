@@ -17,7 +17,7 @@ export class PrecomputationInventory {
 }
 
 export function buildPrecomputationPanel(): HTMLElement {
-  const panel=document.createElement('section');panel.className='section';
+  const panel=document.createElement('section');panel.className='section';panel.id='precomputation';
   panel.setAttribute('aria-labelledby','precomputation-heading');
   panel.innerHTML=`<h2 id="precomputation-heading">Precomputation moves the work</h2>
     <p>Our signing path samples fresh vinegar values and solves per call. This separate lifecycle model uses the historical category-V UOV example in Table 6 of <a href="https://doi.org/10.46586/tches.v2022.i1.245-269" target="_blank" rel="noopener noreferrer">Efficient Implementations of Rainbow and UOV using AVX2</a>, pp. 14–21, especially p. 17. Its denominator is the paper's 1,486,775-cycle baseline on its AVX2 platform; these are published cycles, not browser measurements or recommended parameters.</p>

@@ -183,12 +183,6 @@ The attack paper is H. Louiso, H. Guo, P. Li, P. Pébereau, S. Tao and J. Ding, 
 
 **Not done here.** The attack is not run against Origami-128 itself. A port written from the specification alone could not be checked against the submission: the specification's Table 2 omits the per-zone parameters, which the attack paper takes from the submission's C header (§2), and after listing where the reference code departs from the text the paper concludes that "An implementation written from the text alone would consequently not reproduce the KATs" (§7). The round-one reference code carries no licence, so this lab does not copy from it. A real Origami-128 run, checked against the official known-answer tests, is left as a follow-up that needs either a licence for the reference code or a specification revision that matches it.
 
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Research review extension 31 October 2026
 
 R20261031-12: The UOV extension computes offline, online and total costs from the paper's category-V AVX2 example and models one-use secret-state inventory. It does not accelerate the live fresh-vinegar signing path, generate precomputed UOV matrices or recommend historical Rainbow/UOV parameters.
@@ -210,8 +204,6 @@ The research papers and specifications behind this lab: where each construction 
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
-
 ### Related demos
 
 <!-- BEGIN GENERATED RELATED DEMOS -->
@@ -224,3 +216,11 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [HAWK](https://systemslibrarian.github.io/crypto-lab-hawk/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

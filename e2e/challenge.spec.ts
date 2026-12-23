@@ -69,18 +69,22 @@ test.describe('Python Challenge: this lab', () => {
     await expectError(page, `${LAB.define}\n    return bytes(12)\n`, 'exactly 14 bytes, one for each of the 14 variables, but it has 12');
   });
 
-  test('the quick reference, the section menu and the footer fit this lab', async ({ page }) => {
+  test('the quick reference, the exhibit strip and the footer fit this lab', async ({ page }) => {
     await page.goto('./#challenge');
     const reference = page.locator('#student-python-reference');
     await expect(reference).toContainText('return bytes(s)');
     await expect(reference).not.toContainText('return m, t');
-    const menu = page.locator('nav.section-nav a');
-    await expect(menu.last()).toHaveText('🎯 Challenge');
+    // The shared layout's exhibit strip: the Challenge is its last cell, named by its title alone.
+    const menu = page.locator('nav.exhibit-strip a.exhibit-strip-item');
+    await expect(menu.last()).toHaveAccessibleName('Challenge');
     await expect(menu.last()).toHaveAttribute('href', '#challenge');
-    // The footer moved out of <main> and now follows the reading list and the related demos.
+    // The footer is outside <main>, after the reading list and the related demos, with the verse last.
     await expect(page.locator('main footer')).toHaveCount(0);
-    await expect(page.locator(`${LAB.reading} + nav.related-demos + footer.site-footer`)).toHaveCount(1);
-    // The precomputation panel is still the last block of <main>, where it was inserted before the footer.
+    await expect(page.locator(`${LAB.reading} + nav.related-demos + footer.scripture-footer`)).toHaveCount(1);
+    await expect(page.locator('footer.scripture-footer > p:last-child')).toHaveText(
+      'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31',
+    );
+    // The precomputation panel is still the last block of <main>.
     await expect(page.locator('main#main-content > :last-child #precomputation-heading')).toHaveCount(1);
   });
 });

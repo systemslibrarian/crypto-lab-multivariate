@@ -312,46 +312,6 @@ function renderHero(): HTMLElement {
         </button>
       </div>
     </div>
-    <div class="hero-copy">
-      <header class="cl-hero">
-        <div class="cl-hero-main">
-          <h1 class="cl-hero-title">Oil <span class="hero-amp" aria-hidden="true">&amp;</span><span class="sr-only">and</span> Vinegar</h1>
-          <p class="cl-hero-sub">UOV · Multivariate PQC · GF(256)</p>
-          <p class="cl-hero-desc">${dual(
-						`Sign a message with a real Unbalanced Oil-and-Vinegar scheme in your browser and watch the secret oil×oil-zero trapdoor collapse the hard nonlinear system into a one-step linear solve.`,
-						`Sign a message with real post-quantum math in your browser, then watch the secret shortcut deflate the puzzle into ordinary algebra.`,
-					)}</p>
-          <p class="cl-hero-desc"><strong>Teaching parameters and a non-cryptographic FNV-1a message hash — not production signatures or a post-quantum security claim.</strong></p>
-        </div>
-        <aside class="cl-hero-why" aria-label="Why it matters">
-          <span class="cl-hero-why-label">WHY IT MATTERS</span>
-          <p class="cl-hero-why-text">${dual(
-						`Multivariate schemes can offer short signatures, but their algebraic trapdoors need careful analysis. Rainbow's structural break shows why compact output alone is not evidence of security.`,
-						`Short signatures can hide large public keys and weaknesses in the secret shortcut. Rainbow broke in 2022; understanding why helps you judge more than the signature size.`,
-					)}</p>
-        </aside>
-      </header>
-      <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
-      <div class="hero-actions">
-        <button id="tour-start" class="action-button action-button--small" type="button" aria-keyshortcuts="d">
-          <span aria-hidden="true">✨</span> Run ${Math.round(TOUR_STEPS.reduce((sum, step) => sum + step.duration, 0) / 1000)}-sec demo
-        </button>
-        <a class="ghost-button ghost-button--small" href="#playground-heading">
-          <span aria-hidden="true">▶</span> Try it yourself
-        </a>
-        <a class="ghost-button ghost-button--small hero-actions__quiet" href="#attack-heading">
-          How Rainbow fell
-        </a>
-      </div>
-    </div>
-    <aside class="hero-metric-card" aria-label="How the trapdoor works">
-      <p class="hero-metric-label">The MQ trapdoor</p>
-      ${trapdoorSvg()}
-      <p class="hero-metric-note">${dual(
-				'NP-hard in general · easy if you know which variables are oil',
-				'Looks impossible · easy with the secret',
-			)}</p>
-    </aside>
     <div id="shortcuts-panel" class="shortcuts-panel" role="group" aria-label="Keyboard shortcuts" hidden>
       <div class="shortcuts-panel__inner">
         <h2 class="shortcuts-panel__title">Keyboard shortcuts</h2>
@@ -371,23 +331,76 @@ function renderHero(): HTMLElement {
         <button type="button" class="ghost-button ghost-button--small" data-close-shortcuts>Close</button>
       </div>
     </div>
+    <div class="hero-copy">
+      <header class="cl-hero">
+        <div class="cl-hero-main">
+          <h1 class="cl-hero-title">Oil <span class="hero-amp" aria-hidden="true">&amp;</span><span class="sr-only">and</span> Vinegar</h1>
+          <p class="cl-hero-sub">UOV · Multivariate PQC · GF(256)</p>
+          <p class="cl-hero-desc">${dual(
+						`Sign a message with a real Unbalanced Oil-and-Vinegar scheme in your browser and watch the secret oil×oil-zero trapdoor collapse the hard nonlinear system into a one-step linear solve.`,
+						`Sign a message with real post-quantum math in your browser, then watch the secret shortcut deflate the puzzle into ordinary algebra.`,
+					)}</p>
+          <p class="cl-hero-desc"><strong>Teaching parameters and a non-cryptographic FNV-1a message hash — not production signatures or a post-quantum security claim.</strong></p>
+          <div class="hero-actions">
+            <button id="tour-start" class="action-button action-button--small" type="button" aria-keyshortcuts="d">
+              <span aria-hidden="true">✨</span> Run ${Math.round(TOUR_STEPS.reduce((sum, step) => sum + step.duration, 0) / 1000)}-sec demo
+            </button>
+            <a class="ghost-button ghost-button--small" href="#playground-heading">
+              <span aria-hidden="true">▶</span> Try it yourself
+            </a>
+            <a class="ghost-button ghost-button--small hero-actions__quiet" href="#attack-heading">
+              How Rainbow fell
+            </a>
+          </div>
+        </div>
+        <aside class="cl-hero-why" aria-label="Why it matters">
+          <span class="cl-hero-why-label">WHY IT MATTERS</span>
+          <p class="cl-hero-why-text">${dual(
+						`Multivariate schemes can offer short signatures, but their algebraic trapdoors need careful analysis. Rainbow's structural break shows why compact output alone is not evidence of security.`,
+						`Short signatures can hide large public keys and weaknesses in the secret shortcut. Rainbow broke in 2022; understanding why helps you judge more than the signature size.`,
+					)}</p>
+        </aside>
+        <aside class="hero-metric-card" aria-label="How the trapdoor works">
+          <p class="hero-metric-label">The MQ trapdoor</p>
+          ${trapdoorSvg()}
+          <p class="hero-metric-note">${dual(
+						'NP-hard in general · easy if you know which variables are oil',
+						'Looks impossible · easy with the secret',
+					)}</p>
+        </aside>
+      </header>
+      <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+    </div>
   `;
 	return hero;
 }
 
-function renderSectionNav(): HTMLElement {
-	const nav = el('nav', 'section-nav');
-	nav.setAttribute('aria-label', 'Section navigation');
+/**
+ * The exhibits in page order, each by its own heading, for the strip under the hero.
+ * #precomputation is drawn by src/precomputation.ts and #challenge stands in index.html;
+ * the Challenge is last.
+ */
+const EXHIBITS: readonly { id: string; title: string }[] = [
+	{ id: 'playground', title: dual('Sign with the Trapdoor', 'Sign a message — with a secret') },
+	{ id: 'attack', title: 'How Rainbow Fell' },
+	{ id: 'forge', title: 'Recover the Trapdoor and Forge a Signature' },
+	{ id: 'hiding-maps', title: 'A Layered Map With the Hiding Maps Left Out' },
+	{ id: 'sources', title: 'Sources' },
+	{ id: 'schemes', title: 'Oil-and-Vinegar Lineage' },
+	{ id: 'compare', title: 'Tiny Signatures, Huge Keys' },
+	{ id: 'precomputation', title: 'Precomputation moves the work' },
+	{ id: 'challenge', title: 'Challenge' },
+];
+
+function renderExhibitStrip(): HTMLElement {
+	const nav = el('nav', 'exhibit-strip');
+	nav.setAttribute('aria-label', 'Exhibits');
 	nav.innerHTML = `
-		<div class="section-nav__inner">
-			<a href="#playground-heading" data-section="playground"><span aria-hidden="true">▶</span> Live demo</a>
-			<a href="#attack-heading" data-section="attack"><span aria-hidden="true">⚡</span> The break</a>
-			<a href="#forge-heading" data-section="forge"><span aria-hidden="true">⚔</span> Break it yourself</a>
-			<a href="#hiding-heading" data-section="hiding-maps"><span aria-hidden="true">◇</span> Hiding maps</a>
-			<a href="#schemes-heading" data-section="schemes"><span aria-hidden="true">▤</span> Lineage</a>
-			<a href="#compare-heading" data-section="compare"><span aria-hidden="true">▥</span> Compare</a>
-			<a href="#challenge" data-section="challenge"><span aria-hidden="true">🎯</span> Challenge</a>
-		</div>
+		<ol role="list">${EXHIBITS.map(
+			(x, i) => `
+			<li><a class="exhibit-strip-item" href="#${x.id}"><span class="exhibit-strip-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> ${x.title}</a></li>`,
+		).join('')}
+		</ol>
 	`;
 	return nav;
 }
@@ -1653,23 +1666,16 @@ function renderSchemes(): HTMLElement {
 	return section;
 }
 
-function renderFooter(): HTMLElement {
-	const footer = el('footer', 'lab-section site-footer');
-	footer.setAttribute('role', 'contentinfo');
-	footer.innerHTML = `
-    <p class="section-footnote">
-      The UOV implementation uses small teaching parameters over GF(256) with the AES reduction
-      polynomial. Real multivariate schemes use far larger parameters and careful constant-time
-      implementations. Educational use only.
-    </p>
-    <p class="footer-links">
-      <a href="https://github.com/systemslibrarian/crypto-lab-multivariate" rel="noopener noreferrer">View source on GitHub</a>
-      ·
-      <a href="https://github.com/systemslibrarian?tab=repositories&q=crypto-lab" rel="noopener noreferrer">Other crypto-lab projects</a>
-    </p>
-    <p class="scripture">“So whether you eat or drink or whatever you do, do it all for the glory of God.” — 1 Corinthians 10:31</p>
-  `;
-	return footer;
+/**
+ * The scope note that closed the old footer card. It belongs to the exhibits, so it now
+ * ends the last one (src/main.ts appends it); the source links and the verse are in
+ * index.html's footer.
+ */
+export function renderScopeNote(): HTMLElement {
+	const note = el('p', 'section-footnote scope-note');
+	note.textContent =
+		'The UOV implementation uses small teaching parameters over GF(256) with the AES reduction polynomial. Real multivariate schemes use far larger parameters and careful constant-time implementations. Educational use only.';
+	return note;
 }
 
 function renderBackToTop(): HTMLElement {
@@ -1806,25 +1812,37 @@ function wireShortcutsPanel(root: HTMLElement): void {
 	});
 }
 
-function wireSectionNavObserver(nav: HTMLElement, sections: HTMLElement[]): void {
-	const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[data-section]'));
-	const byId: Record<string, HTMLAnchorElement> = {};
-	links.forEach((a) => {
-		const key = a.getAttribute('data-section') || '';
-		byId[key] = a;
-	});
+/**
+ * Underline the strip cell of the exhibit under the reader (aria-current). Called by
+ * src/main.ts once every target is on the page: #precomputation is appended after
+ * mountApp, and #challenge stands in index.html. The first cell is current at the top.
+ */
+export function followExhibitStrip(): void {
+	const nav = document.querySelector<HTMLElement>('nav.exhibit-strip');
+	if (!nav) return;
+	const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a.exhibit-strip-item'));
+	const byId = new Map(links.map((a) => [(a.getAttribute('href') ?? '').slice(1), a]));
+	const mark = (current: HTMLAnchorElement | undefined): void => {
+		if (!current) return;
+		links.forEach((a) => {
+			if (a === current) a.setAttribute('aria-current', 'true');
+			else a.removeAttribute('aria-current');
+		});
+	};
+	mark(links[0]);
+	if (typeof IntersectionObserver === 'undefined') return;
 	const observer = new IntersectionObserver(
 		(entries) => {
 			entries.forEach((entry) => {
-				if (!entry.isIntersecting) return;
-				const id = (entry.target as HTMLElement).id;
-				links.forEach((a) => a.classList.remove('is-active'));
-				byId[id]?.classList.add('is-active');
+				if (entry.isIntersecting) mark(byId.get((entry.target as HTMLElement).id));
 			});
 		},
 		{ rootMargin: '-35% 0px -55% 0px' },
 	);
-	sections.forEach((s) => observer.observe(s));
+	byId.forEach((_, id) => {
+		const target = document.getElementById(id);
+		if (target) observer.observe(target);
+	});
 }
 
 function wireScrollReveal(root: HTMLElement): void {
@@ -2662,7 +2680,7 @@ export function mountApp(root: HTMLDivElement): void {
 	main.id = 'main-content';
 	main.setAttribute('tabindex', '-1');
 	const hero = renderHero();
-	const nav = renderSectionNav();
+	const strip = renderExhibitStrip();
 	const playground = renderPlayground();
 	const attack = renderAttack();
 	const forge = renderForgeAttack();
@@ -2670,8 +2688,10 @@ export function mountApp(root: HTMLDivElement): void {
 	const citations = renderCitations();
 	const schemes = renderSchemes();
 	const compare = renderCompare();
-	const footer = renderFooter();
-	main.append(hero, nav, playground, attack, forge, hiding, citations, schemes, compare, footer);
+	// The page's order: hero and Challenge callout, the exhibit strip, the exhibits. src/main.ts
+	// appends the last exhibit; the Challenge, Further reading, Related demos and the footer follow
+	// <main> in index.html.
+	main.append(hero, strip, playground, attack, forge, hiding, citations, schemes, compare);
 	root.appendChild(main);
 	const backToTop = renderBackToTop();
 	document.body.appendChild(backToTop);
@@ -2681,9 +2701,6 @@ export function mountApp(root: HTMLDivElement): void {
 	wireCopyButtons(main);
 	wireShortcutsPanel(main);
 	wireShareButton();
-	// The Challenge stands below <main>, in index.html.
-	const challenge = document.getElementById('challenge');
-	wireSectionNavObserver(nav, [playground, attack, forge, hiding, schemes, compare, ...(challenge ? [challenge] : [])]);
 	wireScrollReveal(main);
 	wireBackToTop(backToTop);
 	wireTextModeToggle();
