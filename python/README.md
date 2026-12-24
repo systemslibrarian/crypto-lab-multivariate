@@ -42,11 +42,14 @@ Adding is XOR.
 Your program returns the signature as `bytes`: exactly n numbers from 0 to 255, one for
 each variable, for example `return bytes(s)` for a list `s`. You win a game when the lab's
 verifier accepts it: `P[k]` at your signature equals `target[k]` for every k. Any other
-type or length, an argument to `info()`, a ninth call, an exception or a program that runs
-for more than 4 seconds on the page stops the run as an error. An error is never a win.
+type or length, an argument to `info()`, a ninth call, an exception or a program that runs for more than 4 seconds stops the run as an error. An error is never a win.
 
 `run_game.py` prints what happened in each game, then your success rate with a 95% interval.
 Add `--trials 20` to play more games.
+
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
 
 These keys have six oil variables, more than the three or four on the page's "Break it yourself"
 exhibit. With only four public equations, a general equation solver that never looks for the oil
@@ -66,6 +69,7 @@ returns zero bytes. Every public polynomial is 0 at zero, so the starters win no
 - `oracle.py`: the key generator, the message hash, the verifier and the rules of the game.
   It is a separate Python version of the lab's `src/uov.ts`.
 - `run_game.py`: plays the games and counts the wins.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: small byte helpers that the page also offers. This game does not need them.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
   `python3 -m unittest discover -s tests`.

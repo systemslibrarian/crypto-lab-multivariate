@@ -143,7 +143,7 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice a bro
 ```
 
 - **84 unit tests**, 8 of them for the Challenge.
-- **10 tests for the Python kit**, which has its own separate Python version of the key
+- **17 tests for the Python kit**, which has its own separate Python version of the key
   generator, the message hash and the verifier.
 - **30 browser tests**, 14 of them for the Challenge. They run real Python in the page, and the
   accessibility gate scans the panel after a finished run and after an error.
