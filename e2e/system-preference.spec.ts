@@ -71,7 +71,7 @@ test('every visible link has the same ink under a light system as under a dark o
 	expect(underLight.map((l) => `${l.where} | ${l.text}`)).toEqual(underDark.map((l) => `${l.where} | ${l.text}`));
 	// The page has in-copy links in several places; an empty list would pass vacuously.
 	expect(underDark.length).toBeGreaterThan(20);
-	for (const where of ['section#precomputation-heading', 'section#hiding-maps', 'aside#uov-research-note']) {
+	for (const where of ['section#precomputation', 'section#hiding-maps', 'aside#uov-research-note']) {
 		expect(underDark.filter((l) => l.where === where).length, `links found in ${where}`).toBeGreaterThan(0);
 	}
 
