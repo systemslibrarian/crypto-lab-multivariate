@@ -177,6 +177,20 @@ test.describe('Python Challenge', () => {
     await expect(page).toHaveURL(/#challenge$/);
   });
 
+  test('the playground never writes over an earlier Challenge link before the page renames it', async ({ page }) => {
+    await page.goto('.');
+    await expect(page.locator('#key-status')).toContainText('Keypair ready');
+    for (const anchor of ['student-adversary', 'attack-challenge']) {
+      // The playground saves its state between the address change and the hashchange event, as the first keypair can.
+      await page.evaluate((name) => {
+        history.replaceState(null, '', `#${name}`);
+        document.getElementById('msg')!.dispatchEvent(new Event('input'));
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      }, anchor);
+      await expect(page).toHaveURL(/#challenge$/);
+    }
+  });
+
   for (const exercise of EXERCISES) {
     test(`${exercise.id}: the solution wins every game, the starter and the control win none`, async ({ page }) => {
       await page.goto('./#challenge');

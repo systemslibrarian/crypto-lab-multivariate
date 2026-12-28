@@ -243,8 +243,10 @@ function readUrlState(): Partial<DemoState> {
 }
 function writeUrlState(state: DemoState): void {
 	try {
-		// A link to the Challenge below the exhibits keeps its address: the panel reads it.
-		if (location.hash === '#challenge' || location.hash.startsWith('#share=')) return;
+		// A link to the Challenge below the exhibits keeps its address: the panel reads it. So do the two
+		// older names, until the page renames them to #challenge on hashchange; the first keypair can be
+		// saved in between, and writing the playground's state then would lose the link.
+		if (['#challenge', '#student-adversary', '#attack-challenge'].includes(location.hash) || location.hash.startsWith('#share=')) return;
 		const params = new URLSearchParams();
 		params.set('v', String(state.v));
 		params.set('o', String(state.o));
